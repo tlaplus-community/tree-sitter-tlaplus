@@ -1275,15 +1275,17 @@ module.exports = grammar({
     // define
     //   zy == y*(x+y)
     // end define ;
+    // A define block holds any module-level definition, including a RECURSIVE
+    // forward declaration for a recursive operator.
     pcal_p_definitions: $ => seq(
       'define',
-      repeat1($._definition),
+      repeat1(choice($._definition, $.recursive_declaration)),
       'end', 'define', optional(';')
     ),
 
     pcal_c_definitions: $ => seq(
       'define', '{',
-      repeat1($._definition),
+      repeat1(choice($._definition, $.recursive_declaration)),
       '}', optional(';')
     ),
 

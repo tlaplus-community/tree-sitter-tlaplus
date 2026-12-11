@@ -3009,6 +3009,10 @@
         {
           "type": "operator_definition",
           "named": true
+        },
+        {
+          "type": "recursive_declaration",
+          "named": true
         }
       ]
     }
