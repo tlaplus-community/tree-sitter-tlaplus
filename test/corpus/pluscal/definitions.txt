@@ -75,3 +75,200 @@ PlusCal C-Syntax Definitions
             (identifier)
             (nat_number)))))
     (double_line)))
+
+==================|||
+PlusCal P-Syntax Recursive Definition
+==================|||
+---- MODULE Test ----
+(* --algorithm Test
+variables x = 0
+define
+  RECURSIVE Sum(_)
+  Sum(n) == IF n = 0 THEN 0 ELSE n + Sum(n-1)
+end define;
+begin
+  x := Sum(3)
+end algorithm; *)
+====
+-------------|||
+
+(source_file
+  (module
+    (header_line)
+    (identifier)
+    (header_line)
+    (block_comment
+      (pcal_algorithm
+        (pcal_algorithm_start)
+        (identifier)
+        (pcal_var_decls
+          (pcal_var_decl
+            (identifier)
+            (nat_number)))
+        (pcal_definitions
+          (recursive_declaration
+            (operator_declaration
+              (identifier)
+              (placeholder)))
+          (operator_definition
+            (identifier)
+            (identifier)
+            (def_eq)
+            (if_then_else
+              (bound_infix_op
+                (identifier_ref)
+                (eq)
+                (nat_number))
+              (nat_number)
+              (bound_infix_op
+                (identifier_ref)
+                (plus)
+                (bound_op
+                  (identifier_ref)
+                  (bound_infix_op
+                    (identifier_ref)
+                    (minus)
+                    (nat_number)))))))
+        (pcal_algorithm_body
+          (pcal_assign
+            (pcal_lhs
+              (identifier_ref))
+            (assign)
+            (bound_op
+              (identifier_ref)
+              (nat_number)))))
+      (block_comment_text))
+    (double_line)))
+
+==================|||
+PlusCal C-Syntax Recursive Definition
+==================|||
+---- MODULE Test ----
+(* --algorithm Test {
+  define {
+    RECURSIVE Fact(_)
+    Fact(n) == IF n = 0 THEN 1 ELSE n * Fact(n-1)
+  }
+  { skip }
+} *)
+====
+-------------|||
+
+(source_file
+  (module
+    (header_line)
+    (identifier)
+    (header_line)
+    (block_comment
+      (pcal_algorithm
+        (pcal_algorithm_start)
+        (identifier)
+        (pcal_definitions
+          (recursive_declaration
+            (operator_declaration
+              (identifier)
+              (placeholder)))
+          (operator_definition
+            (identifier)
+            (identifier)
+            (def_eq)
+            (if_then_else
+              (bound_infix_op
+                (identifier_ref)
+                (eq)
+                (nat_number))
+              (nat_number)
+              (bound_infix_op
+                (identifier_ref)
+                (mul)
+                (bound_op
+                  (identifier_ref)
+                  (bound_infix_op
+                    (identifier_ref)
+                    (minus)
+                    (nat_number)))))))
+        (pcal_algorithm_body
+          (pcal_skip))))
+    (double_line)))
+
+==================|||
+PlusCal P-Syntax Rejects RECURSIVE as an Operator Name
+==================|||
+---- MODULE Test ----
+(* --algorithm Test
+define
+  RECURSIVE(x) == x
+end define;
+begin
+  skip
+end algorithm; *)
+====
+-------------|||
+
+(source_file
+  (module
+    (header_line)
+    (identifier)
+    (header_line)
+    (block_comment
+      (pcal_algorithm
+        (pcal_algorithm_start)
+        (identifier)
+        (pcal_definitions
+          (recursive_declaration
+            (ERROR)
+            (identifier))
+          (ERROR
+            (identifier)))
+        (pcal_algorithm_body
+          (pcal_skip)))
+      (block_comment_text))
+    (double_line)))
+
+==================|||
+PlusCal C-Syntax Recursive Declaration List
+==================|||
+---- MODULE Test ----
+(* --algorithm Test {
+  define {
+    RECURSIVE F(_), G(_)
+    F(x) == G(x)
+    G(x) == x
+  }
+  { skip }
+} *)
+====
+-------------|||
+
+(source_file
+  (module
+    (header_line)
+    (identifier)
+    (header_line)
+    (block_comment
+      (pcal_algorithm
+        (pcal_algorithm_start)
+        (identifier)
+        (pcal_definitions
+          (recursive_declaration
+            (operator_declaration
+              (identifier)
+              (placeholder))
+            (operator_declaration
+              (identifier)
+              (placeholder)))
+          (operator_definition
+            (identifier)
+            (identifier)
+            (def_eq)
+            (bound_op
+              (identifier_ref)
+              (identifier_ref)))
+          (operator_definition
+            (identifier)
+            (identifier)
+            (def_eq)
+            (identifier_ref)))
+        (pcal_algorithm_body
+          (pcal_skip))))
+    (double_line)))
